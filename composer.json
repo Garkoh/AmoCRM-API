@@ -1,0 +1,7 @@
+{
+    "require": {
+        "amocrm/amocrm-api-library": "^1.14",
+      "ext-curl": "*",
+      "ext-pdo": "*"
+    }
+}
