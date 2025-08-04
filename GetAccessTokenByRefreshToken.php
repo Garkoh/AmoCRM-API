@@ -42,7 +42,7 @@ class AmoCrmTokenManager
         $data = [
             'client_id' => $this->config['amocrm']['client_id'],
             'client_secret' => $this->config['amocrm']['client_secret'],
-            'grant_type' => 'authorization_code',
+            'grant_type' => 'refresh_token',
             'refresh_token' => $refreshToken,
             'redirect_uri' => $this->config['amocrm']['redirect_uri'],
         ];
@@ -85,8 +85,8 @@ class AmoCrmTokenManager
             'expires_in' => $response['expires_in'],
         ];
 
-        // Сохранение новых токенов в storage, если необходимо
-        //$this->tokenStorage->saveTokens($this->domain, $tokens);
+//         Сохранение новых токенов в storage, если необходимо
+        $this->tokenStorage->saveTokens($this->domain, $tokens);
 
         return $tokens;
     }

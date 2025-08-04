@@ -11,10 +11,6 @@ class AmoCrmLeadManager
         $this->accessToken = $accessToken;
         $this->subdomain = $subdomain;
         $this->apiBaseUrl = "https://{$subdomain}.amocrm.ru/api/v4";
-
-
-
-
     }
 
 
@@ -97,34 +93,44 @@ $accessToken = $result['access_token'];
 $subdomain = $config['amocrm']['subdomain'];
 
 $leadManager = new AmoCrmLeadManager($accessToken, $subdomain);
-$manager = new AmoCrmLeadManager($accessToken, $subdomain);
-$pipelines = $manager->getPipelinesWithStatuses();
+//$manager = new AmoCrmLeadManager($accessToken, $subdomain);
+//
+//$pipelines = $manager->getPipelinesWithStatuses();
 
 // Найти нужную воронку и статус по имени:
-foreach ($pipelines as $pipeline) {
-    if ($pipeline['name'] === 'Основная воронка') {
-        $pipeline_id = $pipeline['id'];
-        foreach ($pipeline['_embedded']['statuses'] as $status) {
-            if ($status['name'] === 'Новая заявка') {
-                $status_id = $status['id'];
-            }
-        }
-    }
-}
 
-$leadData = [
-    'name' => 'Тестовая сделка',
-    'price' => 15000,
-    'status_id' => 123456,       // укажите ID вашего статуса
-    'pipeline_id' => 123456,     // укажите ID вашей воронки
-//    'responsible_user_id' => 111111, // укажите ID ответственного пользователя
-    // Можно добавить контакты или компании:
-    // '_embedded' => [
-    //     'contacts' => [
-    //         ['id' => 222222]
-    //     ],
-    // ],
-];
+//$debugData = [];
+//foreach ($pipelines as $pipeline) {
+//    $pipelineData = [
+//        'name' => $pipeline['name'],
+//        'id' => $pipeline['id'],
+//        'statuses' => []
+//    ];
+//
+//    foreach ($pipeline['_embedded']['statuses'] as $status) {
+//        $pipelineData['statuses'][] = [
+//            'name' => $status['name'],
+//            'id' => $status['id']
+//        ];
+//    }
+//
+//    $debugData[] = $pipelineData;
+//}
+//
+//// Сохранить в файл
+//file_put_contents('pipelines.json', json_encode($debugData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+//
+//// Или вывести на экран
+//header('Content-Type: application/json; charset=utf-8');
+//echo json_encode($debugData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+
+$leadData = [[
+    'name' => 'Бесполезный мусор',
+    'price' => 1000,
+    'status_id' => 78785450,   // например, "Неразобранное"
+    'pipeline_id' => 9915902,
+    // другие поля по желанию
+]];
 
 try {
     $result = $leadManager->createLead($leadData);
@@ -132,3 +138,26 @@ try {
 } catch (Exception $e) {
     echo 'Ошибка: ' . $e->getMessage();
 }
+
+//$leadData = [[
+//    'name' => 'Тестовая сделка',
+//    'price' => 15000,
+//    'status_id' => 78785446,       // укажите ID вашего статуса
+//    'pipeline_id' => 9915902,     // укажите ID вашей воронки
+////    'responsible_user_id' => 111111, // укажите ID ответственного пользователя
+//    // Можно добавить контакты или компании:
+//    // '_embedded' => [
+//    //     'contacts' => [
+//    //         ['id' => 222222]
+//    //     ],
+//    // ],
+//]];
+//
+//
+//
+//try {
+//    $result = $leadManager->createLead($leadData);
+//    echo "Сделка создана! ID: " . $result['_embedded']['leads'][0]['id'];
+//} catch (Exception $e) {
+//    echo 'Ошибка: ' . $e->getMessage();
+//}
